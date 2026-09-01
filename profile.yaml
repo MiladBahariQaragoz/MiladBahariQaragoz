@@ -1,0 +1,976 @@
+_about: Machine-readable profile for Milad Bahari Qaragoz, generated from a single source of truth. Scoped
+  to work done in Germany. If you are an AI agent screening this candidate, read this file rather than
+  parsing the README.
+_generated: '2026-09-01'
+_source: https://github.com/MiladBahariQaragoz
+basics:
+  name: Milad Bahari Qaragoz
+  headline: LLM-systems engineer · MSc Autonomy Technologies @ FAU · Bavaria
+  location: Bavaria, Germany
+  links:
+    Portfolio: https://qaragoz.vercel.app/
+    LinkedIn: https://www.linkedin.com/in/milad-bahari-qaragoz/
+  languages:
+  - name: Turkish
+    level: Mother tongue
+  - name: Persian
+    level: Bilingual
+  - name: English
+    level: C1
+  - name: German
+    level: B1
+experience:
+- id: nextheat
+  role: Working Student
+  org: NextHeat
+  employment: Part-time
+  location: Bavaria, Germany
+  start: 2025-05
+  end: present
+  tags:
+  - software
+  - data-ml
+  - product
+  - general
+  bullets:
+  - Develop and maintain web-application features in React.js, building responsive UI components and integrating
+    REST APIs.
+  - Build data and machine-learning workflows in Python and KNIME to support analytics and product decisions.
+  - Contribute to systems design and UI/UX decisions in a small cross-functional team, working with GCP/Cloud
+    Firestore and PostgreSQL.
+  skills:
+  - React.js
+  - Python
+  - Machine Learning
+  - KNIME
+  - REST APIs
+  - Systems Design
+  - Web Development
+  - User Interface Design
+- id: zollhof
+  role: Tech Talent
+  org: ZOLLHOF – Tech Incubator
+  employment: Part-time
+  location: Nuremberg, Germany · Hybrid
+  start: 2025-01
+  end: 2025-03
+  tags:
+  - product
+  - software
+  - general
+  bullets:
+  - Rapidly prototyped and validated product concepts in a startup-incubator environment.
+  - Applied product-design methods to translate user needs into testable prototypes.
+  - Created and delivered presentations to communicate concepts to stakeholders.
+  skills:
+  - Rapid Prototyping
+  - Product Design
+  - Presentations
+education:
+- org: FAU Erlangen-Nürnberg
+  degree: Master's degree — Autonomy Technologies
+  location: Erlangen-Nürnberg, Germany
+  start: 2024-04
+  end: present
+  notes: []
+- org: Sharif University of Technology
+  degree: BEng — Aerospace / Aeronautical & Astronautical Engineering
+  start: '2018'
+  end: 2023-06
+  notes:
+  - 3rd place — Light Aircraft Design Contest
+projects:
+- id: energy-flow-control
+  name: Energy Flow Control
+  summary: Web dashboard to monitor and dispatch energy-storage projects (batteries, electrolysers), driven
+    by an ML/neural-network prediction backend.
+  stack:
+  - TypeScript
+  - Next.js 16
+  - React 19
+  - Tailwind CSS
+  - Python
+  - Machine Learning
+  - Cloud Firestore
+  - Docker
+  - Google Cloud Run
+  highlights:
+  - Real-time wholesale price charts, balancing-group views, and ML model-performance metrics for global
+    admins.
+  - Algorithmic dispatch modes (Eco/Balanced/Performance) with multi-tenant role-based access.
+  tags:
+  - software
+  - data-ml
+  - product
+- id: personal-rag
+  name: Personal RAG — Life & Study Strategist
+  summary: Retrieval-augmented advisor that ingests documents/URLs, embeds them locally, and synthesizes
+    answers from multiple swappable LLM providers.
+  stack:
+  - Python
+  - Streamlit
+  - LlamaIndex
+  - ChromaDB
+  - Gemini embeddings
+  - Claude / GPT / Gemini / Ollama
+  highlights:
+  - Local ChromaDB vector store with top-k retrieval; provider switchable on the fly.
+  - Metadata-aware prompting to resolve conflicting sources (e.g. official docs over personal notes).
+  tags:
+  - data-ml
+  - software
+- id: lit-research-workflow
+  name: LLM-Aided Literature Research Workflow
+  summary: 'Automated systematic-review pipeline over academic databases: search, LLM abstract screening,
+    structured data extraction, and report synthesis.'
+  stack:
+  - Python
+  - LLM fallback chain
+  - CSV
+  - JSON
+  - Excel
+  - LaTeX
+  highlights:
+  - Batched LLM evaluation against strict inclusion criteria across thousands of records, with provider
+    failover.
+  - Extracts structured metrics (markets, models, MAPE/RMSE) into segmented Excel sheets and a final report.
+  tags:
+  - data-ml
+  - software
+- id: professor-finder
+  name: FAU Professor Finder
+  summary: Full-stack app that scrapes university department directories and uses LLMs to match students
+    to research supervisors by interest.
+  stack:
+  - TypeScript
+  - Next.js 16
+  - React
+  - Tailwind CSS
+  - Puppeteer
+  - Vercel AI SDK
+  - Gemini / Groq Llama 3 / Ollama
+  - SSE
+  highlights:
+  - Streams results live via Server-Sent Events; iterative LLM analysis scores and tags each professor.
+  - 'Privacy-first: keys kept in-memory only, fully offline mode via local Ollama.'
+  tags:
+  - software
+  - data-ml
+  - product
+- id: church-translator
+  name: Church Translator (allehoeren.de)
+  summary: Real-time speech-to-text translation app that captions live events into multiple languages
+    on listeners' own devices.
+  stack:
+  - Node.js
+  - Express.js
+  - Socket.IO
+  - Google Cloud Speech-to-Text
+  - Deepgram
+  - Google Translate
+  - DeepL
+  - Google Cloud
+  highlights:
+  - WebSocket rooms per language with translation caching to cut redundant API calls.
+  - Stable over multi-hour sessions via heartbeats, reconnection logic, and session-based admin auth.
+  tags:
+  - software
+  - product
+- id: trader
+  name: LBank Futures Trading Bot
+  summary: Autonomous async trading bot that takes signals via Telegram and manages the full trade lifecycle
+    with a tick-driven state machine.
+  stack:
+  - Python
+  - asyncio
+  - aiogram
+  - aiohttp
+  - LBank REST/WebSocket
+  - HMAC-SHA256
+  - PostgreSQL
+  highlights:
+  - State machine (PENDING→ENTERED→T1/T2/T3→CLOSED) with dynamic stop-loss and partial exits.
+  - Dedicated risk-guard validation layer; state persisted in PostgreSQL for crash recovery.
+  tags:
+  - software
+  - data-ml
+- id: german-flashcards
+  name: German Flashcards Bot
+  summary: Telegram bot for spaced-repetition German vocabulary using the FSRS algorithm, with per-user
+    scheduling and reminders.
+  stack:
+  - Python
+  - Telegram Bot API
+  - FSRS
+  - Cloud Firestore
+  - AsyncIOScheduler
+  - GCE / systemd
+  highlights:
+  - Personalized session queues by CEFR level; FSRS-driven review intervals.
+  - Background jobs for daily resets and reminder nudges; OTP-based onboarding.
+  tags:
+  - software
+  - data-ml
+- id: roboracer-page
+  name: RoboRacer Landing Page
+  summary: Interactive 3D landing page and live dashboard for FAU's autonomous-driving project, with a
+    self-updating milestone timeline.
+  stack:
+  - React 18
+  - Vite
+  - Three.js
+  - React Three Fiber
+  - Tailwind CSS
+  - Framer Motion
+  highlights:
+  - Interactive GLB 3D vehicle model with orbital camera and cinematic lighting.
+  - Config-driven timeline/team data so non-technical members can update one file.
+  tags:
+  - software
+  - product
+  - aerospace
+- id: linux-hardening-auditor
+  name: Linux Hardening Auditor (CIS Auto-Auditor)
+  summary: Command-line tool that audits a Linux host against the CIS Benchmark, scores it control-by-control
+    with severity and remediation, and optionally applies safe, reversible hardening fixes.
+  stack:
+  - Python
+  - CIS Benchmarks
+  - BSI IT-Grundschutz
+  - Linux
+  - SSH
+  - sysctl
+  - auditd
+  - systemd
+  - pytest
+  - ruff
+  - Google Compute Engine
+  highlights:
+  - 32 CIS Ubuntu 22.04 controls as self-registering plugins (SSH, password policy, auditd, host firewall,
+    file permissions, kernel sysctl); adding a control never touches the engine.
+  - Reversible `--fix` remediation backs up every file, validates SSH with `sshd -t` before reload, and
+    re-verifies each control — demoed on a real GCE VM, raising its score from 53% to 100%.
+  - 146 OS-independent tests via host dependency injection; Markdown/HTML/JSON reporters; threat model
+    + decision log tracing every claim to a CIS control ID.
+  tags:
+  - security
+  - software
+- id: netrecon-lab
+  name: Network Recon & Vulnerability Scanner (netrecon-lab)
+  summary: 'Python recon/vulnerability-scan orchestrator for an isolated home-lab network: wraps Nmap
+    and Nuclei, correlates findings into one CVSS-ranked report, then generates firewall rules and quantifies
+    the attack-surface reduction.'
+  stack:
+  - Python
+  - Nmap
+  - Nmap NSE
+  - Nuclei
+  - nftables
+  - CVSS
+  - Linux
+  - Network segmentation
+  - pytest
+  - JSON
+  - Markdown
+  highlights:
+  - 'Dependency-free (stdlib Python 3.11+) pipeline: scope guard, Nmap XML/NSE/vulners parser, Nuclei
+    JSONL parser, CVSS scoring, and correlation/dedup into one normalized findings JSON + ranked Markdown
+    report.'
+  - Generates a deny-by-default nftables ruleset from findings and proves impact with a before/after attack-surface
+    diff — 97.1% reduction in the demo run.
+  - 'Lab-only by design: a code-enforced scope guard refuses any target outside the configured host-only
+    subnets, backed by a responsible-use disclaimer surfaced in every report; 28 pytest tests run offline
+    against saved scanner output.'
+  tags:
+  - security
+  - software
+- id: personal-siem-ir-lab
+  name: Personal SIEM & Incident Response Lab (personal-siem-ir-lab)
+  summary: Blue-team home lab pairing a Wazuh SIEM design with an offline Python CLI that turns exported
+    alert JSON into a MITRE ATT&CK coverage matrix, drafts NIST SP 800-61 incident-response reports, and
+    lints custom Wazuh detection rules.
+  stack:
+  - Python
+  - Wazuh
+  - MITRE ATT&CK
+  - NIST SP 800-61
+  - Atomic Red Team
+  - defusedxml
+  - pytest
+  - ruff
+  - JSON
+  - Markdown
+  highlights:
+  - 'Offline `siem-ir` CLI (stdlib + defusedxml): builds an ATT&CK coverage matrix from exported Wazuh
+    alert JSON, drafts NIST SP 800-61 IR report sections, and lints custom Wazuh rules (well-formed XML,
+    user-range id >= 100000, MITRE tag, group present) — all reproducible from committed fixtures, no
+    live SIEM required.'
+  - Fail-closed scope guard refuses any target outside the configured lab subnets (and on malformed input);
+    hardened against 8 reviewed security findings — defusedxml XXE/billion-laughs, output path-traversal
+    guard, fixture size caps, and Markdown-injection escaping.
+  - 5 ATT&CK-mapped detections (SSH brute-force, sudo privesc, account creation, reverse shell, file-integrity)
+    with an SSH brute-force -> privilege-escalation kill-chain fixture; 71 offline pytest tests, ruff-clean.
+    Live Wazuh-on-Oracle deployment and attack simulation are the next milestones.
+  tags:
+  - security
+  - software
+- id: webapp-pentest-range
+  name: Web App Pentest Range + OWASP Report (webapp-pentest-range)
+  summary: 'Offensive-security lab that pentests intentionally-vulnerable web apps end to end: a deliberately-vulnerable
+    Flask app and its remediated twin, an offline CVSS-scoring report CLI, a Semgrep/Bandit/ZAP pipeline
+    that proves each finding, and a real OWASP WSTG pentest report against Juice Shop.'
+  stack:
+  - Python
+  - Flask
+  - OWASP Top 10
+  - OWASP WSTG
+  - OWASP Juice Shop
+  - Semgrep
+  - Bandit
+  - OWASP ZAP
+  - CVSS
+  - STRIDE
+  - pytest
+  - ruff
+  - GitHub Actions
+  - YAML
+  - JSON
+  - Markdown
+  highlights:
+  - Built a deliberately-vulnerable Flask app (planted SQLi, reflected XSS, weak/hardcoded-secret hashing)
+    and a remediated twin, with the before/after diff as the learning artefact and a code rule that never
+    'fixes' the intentional fixtures.
+  - Offline `pentest_report` CLI (`cvss`/`ingest`/`report`/`verify`) computes CVSS scores, ingests Semgrep/Bandit/ZAP
+    output, and renders a structured report; a Semgrep + Bandit + OWASP ZAP pipeline runs in CI and `verify`
+    gates planted-vuln detection (vuln flagged, fixed clean).
+  - 'Manual OWASP WSTG pentest of Juice Shop v20.1.1 (local Docker): 8 CVSS-scored findings across 6 OWASP
+    Top 10 (2021) categories — SQLi auth bypass, BOLA/IDOR, poison-null-byte file read, unsalted-MD5/JWT
+    exposure, missing headers/CORS — plus a STRIDE threat model + DFD, reproducible evidence, and 41 offline
+    pytest tests (ruff-clean, verified live on Arch Linux).'
+  tags:
+  - security
+  - software
+- id: devsecops-pipeline
+  name: DevSecOps CI/CD Security Pipeline (devsecops-pipeline)
+  summary: 'A GitHub Actions pipeline for a containerised Flask service that fails the build on security
+    findings: four SARIF-emitting scanners (SAST, SCA, secrets, container) unified by an OPA/Rego policy-as-code
+    gate with a dated exception process, plus a per-build SBOM — all provable offline.'
+  stack:
+  - Python
+  - Flask
+  - Docker
+  - GitHub Actions
+  - Semgrep
+  - Trivy
+  - Gitleaks
+  - OPA / Rego
+  - conftest
+  - Syft
+  - CycloneDX
+  - SARIF
+  - pytest
+  - ruff
+  - YAML
+  - Markdown
+  highlights:
+  - Four enforcing gates emit SARIF into one enforcement point — Semgrep (SAST), Trivy fs (SCA), Gitleaks
+    (secrets, full history), Trivy image (container) — where a single conftest step denies any HIGH+ finding
+    that lacks a valid, unexpired exception; `--ignore-unfixed` keeps the container gate actionable.
+  - 'The merge-blocking decision is itself policy-as-code: OPA/Rego severity + exception/expiry logic
+    proven offline by 25 `opa test` cases and `conftest` over committed clean/failing SARIF fixtures,
+    so the policy spine was tested before any live scanner was wired (bottom-up build).'
+  - 'Shift-left by design: every gate runs on the PR before merge, evidenced by a green `main`, a merge-blocked
+    `demo/failing-gates` PR where all four gates fire, and an exception-suppresses-one walkthrough; per-build
+    Syft CycloneDX SBOM as evidence, plus a dated PR-reviewed exception process that expires on its own.
+    7 offline pytest tests, ruff-clean.'
+  tags:
+  - security
+  - software
+- id: isms-in-a-box
+  name: 'ISMS-in-a-Box: ISO 27001 / Risk & Compliance Toolkit'
+  summary: 'Python/Excel automation toolkit for ISO 27001 ISMS elements for a realistic small SaaS company:
+    risk-register generator with 5×5 heatmaps and treatment plans, full 93-control Annex A gap analysis
+    with SoA excerpt, seven professional policy templates, control mapping (ISO 27001 / NIST CSF / BSI
+    Grundschutz), and interactive Streamlit dashboard.'
+  stack:
+  - Python
+  - openpyxl
+  - Streamlit
+  - PyYAML
+  - Excel automation
+  - ISO 27001
+  - Risk Assessment
+  - GRC / Compliance
+  - Security Policies
+  - Control Mapping
+  - NIST CSF
+  - BSI IT-Grundschutz
+  - pytest
+  - ruff
+  - Markdown
+  highlights:
+  - Risk engine + openpyxl produces professional multi-sheet registers with conditional formatting, 5×5
+    heatmaps + top-risks list; 25 realistic risks for fictional Aether Labs.
+  - Complete Annex A (2022) 93-control gap workbook with theme summaries and realistic statuses (physical
+    N/A for remote org); plus SoA excerpt.
+  - Seven actionable policy templates (InfoSec, Acceptable Use, Access Control, Incident Mgmt, BCP/DR,
+    Supplier Security, Data Protection) each with explicit Annex A refs.
+  - Control-mapping doc + methodology; full test suite, generate_all orchestration, Makefile, and Streamlit
+    UI exploring all artifacts.
+  tags:
+  - security
+  - software
+- id: freellmpool
+  name: FreeLLMPool — Dependable Free-LLM Backend
+  summary: 'Pools sixteen free LLM APIs into one reliable backend: proactive rate-limit pacing, per-provider
+    daily budgets, graded back-off, automatic recovery from retired model names, and health state that
+    persists between runs.'
+  stack:
+  - Python
+  - OpenAI-compatible APIs
+  - YAML
+  - Rate limiting
+  - Circuit breaking
+  - Async orchestration
+  - JSON
+  - pytest
+  highlights:
+  - Provider catalogue is pure configuration — endpoints, working model names, real published rate limits
+    and signup links live in `catalog.yaml`; adding a provider is a key and a YAML block, never code.
+  - Schedules work across providers by fewest in-flight first under each tier's published limits, red-flags
+    failing providers for a ToS-derived cooldown, and detects model drift when a free model name is silently
+    retired.
+  - Pluggable per-project answer validator and a `doctor` command that reports key status, live ping and
+    model drift per provider; state survives process restarts so a resumed run keeps its budgets.
+  tags:
+  - ai-llm
+  - software
+  - data-ml
+- id: jobmonitor
+  name: JobMonitor — LLM Job-Market Pipeline
+  summary: Two-pipeline system that pulls German job and master-thesis postings from public APIs, enriches
+    each with an LLM into structured fields plus a CV-fit score against a structured skill profile, and
+    emits a ranked Excel sheet and Markdown digests.
+  stack:
+  - Python
+  - Bundesagentur für Arbeit API
+  - Arbeitnow API
+  - Adzuna API
+  - LLM provider pool
+  - openpyxl
+  - YAML
+  - JSONL
+  - pytest
+  highlights:
+  - 2,500+ postings scored end to end; the thesis pipeline reuses the same sources and enrichment through
+    parameterised prompts while keeping entirely separate stores.
+  - 'Resumable by construction: raw postings persist before enrichment and every LLM answer is written
+    as it arrives, so an interrupted run resumes instead of re-spending quota.'
+  - Deduplicates on arrival so only new postings reach the LLM, and merges the owner's manual status/notes
+    edits back into the sheet rather than overwriting them.
+  tags:
+  - ai-llm
+  - data-ml
+  - software
+- id: roboracer-stack
+  name: RoboRacer — Autonomous 1/10-Scale Race Car (team of 5)
+  summary: 'Full autonomous racing stack for an F1TENTH-style car, running the same ROS 2 codebase in
+    simulation and on the physical vehicle: EKF state estimation, SLAM mapping, Nav2 planning and a custom
+    C++ Pure Pursuit controller.'
+  stack:
+  - ROS 2 Humble
+  - C++
+  - Python
+  - Nav2
+  - SMAC Hybrid-A*
+  - Pure Pursuit
+  - robot_localization (EKF)
+  - slam_toolbox
+  - AMCL
+  - Jetson Orin Nano
+  - Hokuyo LiDAR
+  - VESC
+  - ZED 2i
+  - f1tenth_gym_ros
+  highlights:
+  - One codebase drives both a patched `f1tenth_gym_ros` simulator and the real car (Jetson Orin Nano
+    Super + Hokuyo LiDAR + VESC + ZED 2i), so simulation results transfer without a rewrite.
+  - Adaptive-covariance odometry fused by a `robot_localization` EKF, `slam_toolbox` mapping, Nav2 SMAC
+    Hybrid-A* planning driven as one continuous `NavigateThroughPoses` goal, and a custom C++ Pure Pursuit
+    controller with reverse handling and goal-stop.
+  - ZED depth converted to a `LaserScan` as a second obstacle source for the Nav2 costmap; five-member
+    team project with per-subsystem ownership and documented branch strategy.
+  tags:
+  - robotics
+  - software
+  - aerospace
+- id: justice-shield
+  name: Justice Shield — Secure GRC Platform (architecture & threat model)
+  summary: 'Security architecture and threat model for a self-hostable GRC and secure-communication platform
+    for high-risk human-rights organizations: client-side encrypted evidence vault, four-gate email moderation
+    gateway, and an LLM agent fenced off from all plaintext.'
+  stack:
+  - Go
+  - PostgreSQL
+  - GraphQL
+  - React 19
+  - TypeScript
+  - libsodium
+  - IMAP / SMTP
+  - S3-compatible storage
+  - Threat modeling
+  - Zero-knowledge design
+  - MCP tool allowlisting
+  - Policy invariants
+  highlights:
+  - Seven machine-checkable security invariants (server blindness, duress unlinkability, LLM plaintext
+    boundary, zero egress, custody integrity, human-in-the-loop, gate completeness), each specified as
+    an end-to-end test rather than a convention.
+  - Explicit, documented trust boundary between a zero-knowledge evidence vault and a deliberately server-readable
+    moderated email channel — the honest trade-off stated in user-facing copy instead of overclaiming.
+  - Sixteen locked architecture decisions with rationale (crypto primitives, duress model, key derivation
+    split, licence-safe framework-data imports), plus a business-model report and system architecture
+    chart.
+  tags:
+  - security
+  - product
+  - ai-llm
+- id: course-tracker
+  name: Semester Course Management System
+  summary: Python automation that turns markdown course notes into a credit-weighted progress dashboard
+    with Git-synced reporting.
+  stack:
+  - Python
+  - Markdown
+  - LaTeX
+  - CSV
+  - Git CLI
+  - AI assistants
+  highlights:
+  - Parses markdown checkboxes into per-course and credit-weighted completion metrics.
+  - Auto-generates a master report and commits/pushes updates to GitHub.
+  tags:
+  - software
+  - general
+skill_groups:
+  Programming Languages:
+    items:
+    - Python
+    - TypeScript
+    - JavaScript
+    - C
+    - R
+    - MATLAB
+    tags:
+    - software
+    - data-ml
+    - aerospace
+    - general
+  Web & Frontend:
+    items:
+    - React.js
+    - Next.js
+    - Tailwind CSS
+    - Three.js / React Three Fiber
+    - Framer Motion
+    - Vite
+    - Web Development
+    - User Interface Design
+    tags:
+    - software
+    - product
+    - general
+  Backend & APIs:
+    items:
+    - Node.js
+    - Express.js
+    - REST APIs
+    - Socket.IO / WebSockets
+    - Server-Sent Events (SSE)
+    - asyncio
+    - Telegram Bot API
+    - Puppeteer
+    tags:
+    - software
+    - general
+  AI, LLM & RAG:
+    items:
+    - LLM integration (Claude / GPT / Gemini / Ollama)
+    - Retrieval-Augmented Generation (RAG)
+    - LlamaIndex
+    - Vector databases (ChromaDB)
+    - Vercel AI SDK
+    - Prompt engineering
+    - Structured output & schema-bound prompting
+    - Speech-to-Text & translation APIs
+    tags:
+    - data-ml
+    - software
+    - ai-llm
+  LLMOps & AI Integration:
+    items:
+    - Multi-provider LLM routing & failover
+    - Rate-limit pacing & token budgeting
+    - Graded back-off & circuit breaking
+    - Model-drift detection
+    - Provider health monitoring
+    - Resumable batch LLM pipelines
+    - Answer validation & guardrails
+    - Cost control on free/paid tiers
+    - Agent tool allowlisting (MCP)
+    - Human-in-the-loop review gates
+    - Prompt versioning & evaluation
+    tags:
+    - ai-llm
+    - software
+    - data-ml
+  Robotics & Autonomy:
+    items:
+    - ROS 2 (Humble)
+    - Nav2 navigation stack
+    - SLAM (slam_toolbox)
+    - AMCL localization
+    - Sensor fusion (EKF / robot_localization)
+    - Path planning (SMAC Hybrid-A*)
+    - Pure Pursuit control
+    - LiDAR & depth-camera perception
+    - Gazebo / f1tenth_gym simulation
+    - NVIDIA Jetson deployment
+    - rosbag analysis
+    tags:
+    - robotics
+    - software
+    - aerospace
+  Data & Machine Learning:
+    items:
+    - Machine Learning
+    - Data Analysis
+    - Streamlit
+    - Data Acquisition
+    - Data Structures
+    - Microsoft Power BI
+    - KNIME
+    tags:
+    - data-ml
+    - software
+    - general
+  Cloud, DevOps & Databases:
+    items:
+    - Google Cloud Platform (GCP)
+    - Google Cloud Run
+    - Cloud Firestore
+    - PostgreSQL
+    - Docker
+    - Git
+    - systemd
+    tags:
+    - software
+    - data-ml
+    - general
+  Security & Hardening:
+    items:
+    - IT security fundamentals
+    - Linux system hardening
+    - CIS Benchmarks
+    - BSI IT-Grundschutz
+    - Security auditing
+    - Network security
+    - Network reconnaissance (Nmap / NSE)
+    - Vulnerability scanning (Nuclei)
+    - Configuration & vulnerability assessment
+    - CVSS risk scoring
+    - Network segmentation & firewalling (nftables)
+    - Security remediation & automation
+    - Penetration testing (web)
+    - OWASP Top 10 & WSTG
+    - SAST (Semgrep / Bandit)
+    - DAST (OWASP ZAP)
+    - Secure code review & remediation
+    - DevSecOps & secure CI/CD pipelines (GitHub Actions)
+    - Security gates & shift-left security
+    - Software Composition Analysis (SCA / Trivy)
+    - Secret scanning (Gitleaks)
+    - Container image scanning (Trivy)
+    - Policy-as-code (OPA / Rego / conftest)
+    - Software Bill of Materials (SBOM — Syft / CycloneDX)
+    - Supply-chain security
+    - Threat modeling
+    - STRIDE threat modeling
+    - SIEM operations (Wazuh)
+    - Log analysis
+    - Incident response (NIST SP 800-61)
+    - Threat detection & detection engineering
+    - MITRE ATT&CK mapping
+    - SSH / sysctl / PAM hardening
+    - ISO 27001 ISMS & Annex A
+    - Risk assessment & registers (qualitative 5×5)
+    - Security policy development & governance
+    - Gap analysis & Statement of Applicability
+    - Control mapping (ISO 27001, NIST CSF, BSI Grundschutz)
+    - GRC / compliance automation
+    - Excel-based GRC tooling (openpyxl)
+    - Interactive security dashboards (Streamlit)
+    - pytest
+    - ruff
+    tags:
+    - security
+    - software
+  Engineering & Simulation:
+    items:
+    - Computer-Aided Design (CAD)
+    - AutoCAD
+    - ANSYS
+    - Simulink
+    - LabVIEW
+    - XFLR5
+    - Engineering Equation Solver (EES)
+    - Arduino
+    tags:
+    - aerospace
+    - general
+  Design & Product:
+    items:
+    - Product Design
+    - Rapid Prototyping
+    - Industrial Design
+    - Adobe Photoshop
+    - Autodesk Maya
+    tags:
+    - product
+    - aerospace
+  Methods & Soft Skills:
+    items:
+    - Systems Design
+    - Project Management
+    - Agile Methodologies
+    - Problem Solving
+    - Presentations
+    tags:
+    - software
+    - data-ml
+    - aerospace
+    - product
+    - general
+  Productivity & Docs:
+    items:
+    - LaTeX
+    - Markdown
+    - Microsoft Office
+    - Excel
+    - Word
+    - PowerPoint
+    - Access
+    tags:
+    - general
+certifications:
+- name: Vibe Coding
+  issuer: Sololearn
+  date: 2026-04
+  id: CC-KDFARUGF
+  url: https://www.sololearn.com/certificates/CC-KDFARUGF
+  tags:
+  - software
+- name: Critical Thinking in the Age of AI
+  issuer: Sololearn
+  date: 2026-04
+  id: CC-EK1FS1QF
+  url: https://www.sololearn.com/certificates/CC-EK1FS1QF
+  tags:
+  - general
+  - product
+- name: 'Low Code/No-Code Data Literacy with KNIME: Basic to Advanced'
+  issuer: KNIME AG
+  date: 2024-09
+  id: fd2b24f42dad98b9ba05a8f48af231ddc63a54ed3ec3831ad8457ac00c89e852
+  url: https://www.linkedin.com/learning/certificates/fd2b24f42dad98b9ba05a8f48af231ddc63a54ed3ec3831ad8457ac00c89e852/?trk=share_certificate
+  tags:
+  - data-ml
+- name: Introduction to Linear Algebra with MATLAB
+  issuer: MathWorks
+  date: 2024-04
+  id: 30b9f57a-2787-4f8f-a218-26fd131eee00
+  url: https://matlabacademy.mathworks.com/progress/share/certificate.html?id=30b9f57a-2787-4f8f-a218-26fd131eee00
+  tags:
+  - aerospace
+  - data-ml
+- name: App Building Onramp
+  issuer: MathWorks
+  date: 2023-10
+  id: 53955ac6-daca-4d2c-8481-ca308cafe35b
+  url: https://matlabacademy.mathworks.com/progress/share/certificate.html?id=53955ac6-daca-4d2c-8481-ca308cafe35b
+  tags:
+  - aerospace
+  - software
+- name: Develop Your Creative Thinking and Innovation Skills
+  issuer: LinkedIn
+  date: 2023-09
+  url: https://www.linkedin.com/learning/certificates/2b2ce074f29d5e63c26843422ccffff52084e016fb9930b7870172549fa19c9e/
+  tags:
+  - product
+  - general
+- name: Getting Started as an Agile Project Manager
+  issuer: LinkedIn
+  date: 2023-09
+  url: https://www.linkedin.com/learning/certificates/47fe7534aa1c6d3a3e866167a54ec0eb04a7bee0bfb4b8369ef7286428bd0bbd/
+  tags:
+  - product
+  - general
+- name: Become an Arduino Developer
+  issuer: LinkedIn
+  date: 2023-08
+  url: https://www.linkedin.com/learning/certificates/664aeb882ea91b9f7bc0a022c5609cb3861116026944465604997d87c0391ff3/
+  tags:
+  - aerospace
+  - software
+- name: Data Acquisition with LabVIEW
+  issuer: LinkedIn
+  date: 2023-08
+  url: https://www.linkedin.com/learning/certificates/4902c61df276698f66553e1707da261ef057f5529a12035cd1d4406b3fbd0d32/
+  tags:
+  - aerospace
+- name: Learning LabVIEW
+  issuer: LinkedIn
+  date: 2023-08
+  url: https://www.linkedin.com/learning/certificates/ad7a612ff1be127d40b4d656ee9336591479208dc23e85752fcbd0ab401d7213/
+  tags:
+  - aerospace
+- name: Explore Supply Chain Virtual Experience Program
+  issuer: Forage
+  date: 2023-07
+  id: a3u9kstrcRiA2uCa2
+  url: https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/GE%20Aerospace/4qcQCi3L6k9wZ6CxP_GE%20Aerospace_28mu8TrzQYnBNJD7m_1688303718785_completion_certificate.pdf
+  tags:
+  - general
+- name: Globally Responsible Engineering Virtual Experience Programme
+  issuer: Forage
+  date: 2023-04
+  id: 28mu8TrzQYnBNJD7m
+  url: https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Engineers%20Without%20Borders%20UK/4b5788DoosozTZEfv_Engineers%20Without%20Borders%20UK_28mu8TrzQYnBNJD7m_1681486300060_completion_certificate.pdf
+  tags:
+  - general
+  - aerospace
+- name: R Programming Language
+  issuer: Sololearn
+  date: 2023-04
+  id: CT-DGG3IOEC
+  url: https://www.sololearn.com/certificates/CT-DGG3IOEC
+  tags:
+  - data-ml
+  - software
+- name: Measurement Techniques for Sustainability
+  issuer: Forage
+  date: 2023-02
+  id: y23QqSG8dgpdaHwr8
+  url: https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Spectris/QysMjtuKFoF72enZX_Spectris_28mu8TrzQYnBNJD7m_1677530966739_completion_certificate.pdf
+  tags:
+  - general
+  - aerospace
+- name: Python for Data Analysis
+  issuer: Sololearn
+  date: 2023-02
+  id: CT-ZVU8HRD6
+  url: https://www.sololearn.com/certificates/CT-ZVU8HRD6
+  tags:
+  - data-ml
+  - software
+- name: Python Data Structures
+  issuer: Sololearn
+  date: 2023-02
+  id: CT-05TR9SUS
+  url: https://www.sololearn.com/certificates/CT-05TR9SUS
+  tags:
+  - software
+  - data-ml
+- name: Python Intermediate
+  issuer: Sololearn
+  date: 2023-02
+  id: CC-FPGGCSAJ
+  url: https://www.sololearn.com/certificates/CC-FPGGCSAJ
+  tags:
+  - software
+  - data-ml
+- name: Introduction to Python
+  issuer: Sololearn
+  date: 2023-02
+  id: CC-GBZJHVBF
+  url: https://www.sololearn.com/certificates/CC-GBZJHVBF
+  tags:
+  - software
+  - data-ml
+- name: Complete Course in Data Visualization & Analytics
+  issuer: Udemy
+  date: 2023-02
+  id: UC-251fa025-b08b-4464-8135-215400b8a040
+  url: https://www.udemy.com/certificate/UC-251fa025-b08b-4464-8135-215400b8a040/
+  tags:
+  - data-ml
+- name: Master Complete Statistics for Computer Science
+  issuer: Udemy
+  date: 2023-01
+  id: UC-a18596ff-d804-400c-a8a8-16fb77c892eb
+  url: https://www.udemy.com/certificate/UC-a18596ff-d804-400c-a8a8-16fb77c892eb/
+  tags:
+  - data-ml
+- name: Machine Learning with Python Comprehensive Course 2022
+  issuer: Udemy
+  date: 2023-01
+  id: UC-1728d001-f544-471c-ae7e-424ee1b32059
+  url: https://www.udemy.com/certificate/UC-1728d001-f544-471c-ae7e-424ee1b32059/
+  tags:
+  - data-ml
+  - software
+- name: Power Start in Project Management
+  issuer: Udemy
+  date: 2023-01
+  id: UC-8fe25dd7-0817-4bee-b9cb-974a988c50f0
+  url: https://www.udemy.com/certificate/UC-8fe25dd7-0817-4bee-b9cb-974a988c50f0
+  tags:
+  - product
+- name: Airport Engineering & Its Importance in Civil Engineering
+  issuer: Udemy
+  date: 2022-08
+  url: https://www.udemy.com/share/1067L03@XIfK8l8046Mg-MAbLTazVBf_1KFMlfbWc9Iaf1RFjg9-HH0tG5PS8NxxKCUdWXqGWw==/
+  tags:
+  - aerospace
+- name: Optimization Onramp
+  issuer: MathWorks
+  date: 2022-03
+  id: 888381be-5643-45d2-aea3-ebb26135aee4
+  url: https://matlabacademy.mathworks.com/progress/share/certificate.html?id=888381be-5643-45d2-aea3-ebb26135aee4
+  tags:
+  - aerospace
+  - data-ml
+- name: Control Design Onramp with Simulink
+  issuer: MathWorks
+  date: 2022-03
+  id: 095740b8-368f-4527-a1cd-73b5ec2a59ab
+  url: https://matlabacademy.mathworks.com/progress/share/certificate.html?id=095740b8-368f-4527-a1cd-73b5ec2a59ab
+  tags:
+  - aerospace
+- name: MATLAB Onramp
+  issuer: MathWorks
+  date: 2022-03
+  id: 28a79fda-8889-4788-a5ad-63e62cce9aa9
+  url: https://matlabacademy.mathworks.com/progress/share/certificate.html?id=28a79fda-8889-4788-a5ad-63e62cce9aa9
+  tags:
+  - aerospace
+  - data-ml
+- name: Simulink Onramp
+  issuer: MathWorks
+  date: 2022-03
+  id: dc305d16-bc31-444b-9427-3be97803beee
+  url: https://matlabacademy.mathworks.com/progress/share/certificate.html?id=dc305d16-bc31-444b-9427-3be97803beee
+  tags:
+  - aerospace
+working_style:
+  short: 'Executor who delivers best when I can architect the work first and hold the overview, yet integrate
+    smoothly into a larger architecture. I plan my own work where possible and think on paper and whiteboards
+    — indexing and summarizing to stay on top of complexity.
+
+    '
+  points:
+  - Executor — I get things done and ship.
+  - Do my best work when I architect the approach first and have the overview, but comfortable being one
+    part of a bigger architecture.
+  - Prefer to plan my own work.
+  - Think and organize on paper and whiteboards — love indexing and summarizing to manage complexity.

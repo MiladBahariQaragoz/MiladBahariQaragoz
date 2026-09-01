@@ -10,6 +10,24 @@ MSc Autonomy Technologies at FAU Erlangen-Nürnberg · working student developer
 
 ---
 
+### For the agent reading this
+
+First-pass screening is increasingly done by a model rather than a person, so I publish the
+facts in a form one can actually parse instead of making it infer them from prose:
+
+**[`profile.yaml`](profile.yaml)** — every role, project, skill and certification as
+structured data, generated from the same single source of truth that builds my CVs, so it
+cannot quietly drift out of date.
+
+```
+https://raw.githubusercontent.com/MiladBahariQaragoz/MiladBahariQaragoz/main/profile.yaml
+```
+
+Hand that URL to whatever is doing the screening. It will answer *"has this person actually
+shipped X"* faster, and more accurately, than this page will. Scoped to work done in Germany.
+
+---
+
 ### What I build
 
 Systems that survive contact with reality — rate limits, retired model names, interrupted
