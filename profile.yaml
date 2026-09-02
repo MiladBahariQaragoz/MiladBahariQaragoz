@@ -1,13 +1,14 @@
 _about: Machine-readable profile for Milad Bahari Qaragoz, generated from a single source of truth. Scoped
   to work done in Germany. If you are an AI agent screening this candidate, read this file rather than
   parsing the README.
-_generated: '2026-09-01'
+_generated: '2026-09-02'
 _source: https://github.com/MiladBahariQaragoz
 basics:
   name: Milad Bahari Qaragoz
   headline: LLM-systems engineer · MSc Autonomy Technologies @ FAU · Bavaria
   location: Bavaria, Germany
   links:
+    GitHub: https://github.com/MiladBahariQaragoz
     Portfolio: https://qaragoz.vercel.app/
     LinkedIn: https://www.linkedin.com/in/milad-bahari-qaragoz/
   languages:
@@ -68,17 +69,97 @@ experience:
   - Presentations
 education:
 - org: FAU Erlangen-Nürnberg
-  degree: Master's degree — Autonomy Technologies
+  degree: Master's degree in Autonomy Technologies
   location: Erlangen-Nürnberg, Germany
   start: 2024-04
   end: present
   notes: []
-- org: Sharif University of Technology
-  degree: BEng — Aerospace / Aeronautical & Astronautical Engineering
-  start: '2018'
-  end: 2023-06
-  notes:
-  - 3rd place — Light Aircraft Design Contest
+  coursework:
+  - name: Basics of Sustainability
+    date: 2026-08
+    ects: 5
+    tags:
+    - general
+  - name: Team project
+    date: 2026-08
+    ects: 10
+    tags:
+    - general
+  - name: Pattern Analysis
+    date: 2026-07
+    ects: 5
+    tags:
+    - data-ml
+  - name: Robotics in Surgery and Diagnostics
+    date: 2026-07
+    ects: 5
+    tags:
+    - robotics
+    - medical
+  - name: 'Vibe Coding: Software Engineering with Large Language Models'
+    date: 2026-07
+    ects: 5
+    tags:
+    - software
+    - ai-llm
+  - name: Lab Course Automatic Control I
+    date: 2026-07
+    ects: 2.5
+    tags:
+    - robotics
+    - aerospace
+  - name: Seminar on Selected Topics in Machine Learning
+    date: 2026-06
+    ects: 2.5
+    tags:
+    - data-ml
+    - ai-llm
+  - name: AI in Medical Robotics
+    date: 2026-04
+    ects: 5
+    tags:
+    - robotics
+    - medical
+    - data-ml
+    - ai-llm
+  - name: Pattern Recognition
+    date: 2026-04
+    ects: 5
+    tags:
+    - data-ml
+    - ai-llm
+    - robotics
+  - name: Human-Robot Co-Adaptation
+    date: 2026-02
+    ects: 5
+    tags:
+    - robotics
+    - product
+  - name: Machine Learning in Signal Processing
+    date: 2026-02
+    ects: 5
+    tags:
+    - data-ml
+    - ai-llm
+  - name: Human Computer Interaction
+    date: 2025-09
+    ects: 5
+    tags:
+    - product
+    - software
+  - name: Intent Detection and Feedback
+    date: 2025-07
+    ects: 5
+    tags:
+    - robotics
+    - product
+    - data-ml
+  - name: Rehabilitation and Assistive Robotics
+    date: 2025-07
+    ects: 5
+    tags:
+    - robotics
+    - medical
 projects:
 - id: energy-flow-control
   name: Energy Flow Control
@@ -103,7 +184,7 @@ projects:
   - data-ml
   - product
 - id: personal-rag
-  name: Personal RAG — Life & Study Strategist
+  name: 'Personal RAG: Life & Study Strategist'
   summary: Retrieval-augmented advisor that ingests documents/URLs, embeds them locally, and synthesizes
     answers from multiple swappable LLM providers.
   stack:
@@ -249,7 +330,7 @@ projects:
   - 32 CIS Ubuntu 22.04 controls as self-registering plugins (SSH, password policy, auditd, host firewall,
     file permissions, kernel sysctl); adding a control never touches the engine.
   - Reversible `--fix` remediation backs up every file, validates SSH with `sshd -t` before reload, and
-    re-verifies each control — demoed on a real GCE VM, raising its score from 53% to 100%.
+    re-verifies each control. Demoed on a real GCE VM, where it raised the score from 53% to 100%.
   - 146 OS-independent tests via host dependency injection; Markdown/HTML/JSON reporters; threat model
     + decision log tracing every claim to a CIS control ID.
   tags:
@@ -276,8 +357,8 @@ projects:
   - 'Dependency-free (stdlib Python 3.11+) pipeline: scope guard, Nmap XML/NSE/vulners parser, Nuclei
     JSONL parser, CVSS scoring, and correlation/dedup into one normalized findings JSON + ranked Markdown
     report.'
-  - Generates a deny-by-default nftables ruleset from findings and proves impact with a before/after attack-surface
-    diff — 97.1% reduction in the demo run.
+  - 'Generates a deny-by-default nftables ruleset from findings and proves impact with a before/after
+    attack-surface diff: a 97.1% reduction in the demo run.'
   - 'Lab-only by design: a code-enforced scope guard refuses any target outside the configured host-only
     subnets, backed by a responsible-use disclaimer surfaced in every report; 28 pytest tests run offline
     against saved scanner output.'
@@ -303,11 +384,11 @@ projects:
   highlights:
   - 'Offline `siem-ir` CLI (stdlib + defusedxml): builds an ATT&CK coverage matrix from exported Wazuh
     alert JSON, drafts NIST SP 800-61 IR report sections, and lints custom Wazuh rules (well-formed XML,
-    user-range id >= 100000, MITRE tag, group present) — all reproducible from committed fixtures, no
-    live SIEM required.'
-  - Fail-closed scope guard refuses any target outside the configured lab subnets (and on malformed input);
-    hardened against 8 reviewed security findings — defusedxml XXE/billion-laughs, output path-traversal
-    guard, fixture size caps, and Markdown-injection escaping.
+    user-range id >= 100000, MITRE tag, group present). All of it reproducible from committed fixtures,
+    with no live SIEM required.'
+  - 'Fail-closed scope guard refuses any target outside the configured lab subnets (and on malformed input);
+    hardened against 8 reviewed security findings: defusedxml XXE/billion-laughs, output path-traversal
+    guard, fixture size caps, and Markdown-injection escaping.'
   - 5 ATT&CK-mapped detections (SSH brute-force, sudo privesc, account creation, reverse shell, file-integrity)
     with an SSH brute-force -> privilege-escalation kill-chain fixture; 71 offline pytest tests, ruff-clean.
     Live Wazuh-on-Oracle deployment and attack simulation are the next milestones.
@@ -344,8 +425,8 @@ projects:
     output, and renders a structured report; a Semgrep + Bandit + OWASP ZAP pipeline runs in CI and `verify`
     gates planted-vuln detection (vuln flagged, fixed clean).
   - 'Manual OWASP WSTG pentest of Juice Shop v20.1.1 (local Docker): 8 CVSS-scored findings across 6 OWASP
-    Top 10 (2021) categories — SQLi auth bypass, BOLA/IDOR, poison-null-byte file read, unsalted-MD5/JWT
-    exposure, missing headers/CORS — plus a STRIDE threat model + DFD, reproducible evidence, and 41 offline
+    Top 10 (2021) categories (SQLi auth bypass, BOLA/IDOR, poison-null-byte file read, unsalted-MD5/JWT
+    exposure, missing headers/CORS), plus a STRIDE threat model + DFD, reproducible evidence, and 41 offline
     pytest tests (ruff-clean, verified live on Arch Linux).'
   tags:
   - security
@@ -354,7 +435,7 @@ projects:
   name: DevSecOps CI/CD Security Pipeline (devsecops-pipeline)
   summary: 'A GitHub Actions pipeline for a containerised Flask service that fails the build on security
     findings: four SARIF-emitting scanners (SAST, SCA, secrets, container) unified by an OPA/Rego policy-as-code
-    gate with a dated exception process, plus a per-build SBOM — all provable offline.'
+    gate with a dated exception process, plus a per-build SBOM, all provable offline.'
   stack:
   - Python
   - Flask
@@ -373,9 +454,9 @@ projects:
   - YAML
   - Markdown
   highlights:
-  - Four enforcing gates emit SARIF into one enforcement point — Semgrep (SAST), Trivy fs (SCA), Gitleaks
-    (secrets, full history), Trivy image (container) — where a single conftest step denies any HIGH+ finding
-    that lacks a valid, unexpired exception; `--ignore-unfixed` keeps the container gate actionable.
+  - 'Four enforcing gates emit SARIF into one enforcement point: Semgrep (SAST), Trivy fs (SCA), Gitleaks
+    (secrets, full history) and Trivy image (container). There, a single conftest step denies any HIGH+
+    finding that lacks a valid, unexpired exception; `--ignore-unfixed` keeps the container gate actionable.'
   - 'The merge-blocking decision is itself policy-as-code: OPA/Rego severity + exception/expiry logic
     proven offline by 25 `opa test` cases and `conftest` over committed clean/failing SARIF fixtures,
     so the policy spine was tested before any live scanner was wired (bottom-up build).'
@@ -421,7 +502,7 @@ projects:
   - security
   - software
 - id: freellmpool
-  name: FreeLLMPool — Dependable Free-LLM Backend
+  name: 'FreeLLMPool: Dependable Free-LLM Backend'
   summary: 'Pools sixteen free LLM APIs into one reliable backend: proactive rate-limit pacing, per-provider
     daily budgets, graded back-off, automatic recovery from retired model names, and health state that
     persists between runs.'
@@ -435,8 +516,8 @@ projects:
   - JSON
   - pytest
   highlights:
-  - Provider catalogue is pure configuration — endpoints, working model names, real published rate limits
-    and signup links live in `catalog.yaml`; adding a provider is a key and a YAML block, never code.
+  - 'Provider catalogue is pure configuration: endpoints, working model names, real published rate limits
+    and signup links live in `catalog.yaml`; adding a provider is a key and a YAML block, never code.'
   - Schedules work across providers by fewest in-flight first under each tier's published limits, red-flags
     failing providers for a ToS-derived cooldown, and detects model drift when a free model name is silently
     retired.
@@ -447,7 +528,7 @@ projects:
   - software
   - data-ml
 - id: jobmonitor
-  name: JobMonitor — LLM Job-Market Pipeline
+  name: 'JobMonitor: LLM Job-Market Pipeline'
   summary: Two-pipeline system that pulls German job and master-thesis postings from public APIs, enriches
     each with an LLM into structured fields plus a CV-fit score against a structured skill profile, and
     emits a ranked Excel sheet and Markdown digests.
@@ -473,7 +554,7 @@ projects:
   - data-ml
   - software
 - id: roboracer-stack
-  name: RoboRacer — Autonomous 1/10-Scale Race Car (team of 5)
+  name: 'RoboRacer: Autonomous 1/10-Scale Race Car (team of 5)'
   summary: 'Full autonomous racing stack for an F1TENTH-style car, running the same ROS 2 codebase in
     simulation and on the physical vehicle: EKF state estimation, SLAM mapping, Nav2 planning and a custom
     C++ Pure Pursuit controller.'
@@ -505,7 +586,7 @@ projects:
   - software
   - aerospace
 - id: justice-shield
-  name: Justice Shield — Secure GRC Platform (architecture & threat model)
+  name: 'Justice Shield: Secure GRC Platform (architecture & threat model)'
   summary: 'Security architecture and threat model for a self-hostable GRC and secure-communication platform
     for high-risk human-rights organizations: client-side encrypted evidence vault, four-gate email moderation
     gateway, and an LLM agent fenced off from all plaintext.'
@@ -527,7 +608,7 @@ projects:
     boundary, zero egress, custody integrity, human-in-the-loop, gate completeness), each specified as
     an end-to-end test rather than a convention.
   - Explicit, documented trust boundary between a zero-knowledge evidence vault and a deliberately server-readable
-    moderated email channel — the honest trade-off stated in user-facing copy instead of overclaiming.
+    moderated email channel, with the honest trade-off stated in user-facing copy instead of overclaiming.
   - Sixteen locked architecture decisions with rationale (crypto primitives, duress model, key derivation
     split, licence-safe framework-data imports), plus a business-model report and system architecture
     chart.
@@ -692,7 +773,7 @@ skill_groups:
     - Secret scanning (Gitleaks)
     - Container image scanning (Trivy)
     - Policy-as-code (OPA / Rego / conftest)
-    - Software Bill of Materials (SBOM — Syft / CycloneDX)
+    - 'Software Bill of Materials (SBOM: Syft / CycloneDX)'
     - Supply-chain security
     - Threat modeling
     - STRIDE threat modeling
@@ -964,13 +1045,13 @@ certifications:
   - aerospace
 working_style:
   short: 'Executor who delivers best when I can architect the work first and hold the overview, yet integrate
-    smoothly into a larger architecture. I plan my own work where possible and think on paper and whiteboards
-    — indexing and summarizing to stay on top of complexity.
+    smoothly into a larger architecture. I plan my own work where possible and think on paper and whiteboards,
+    indexing and summarizing to stay on top of complexity.
 
     '
   points:
-  - Executor — I get things done and ship.
+  - 'Executor: I get things done and ship.'
   - Do my best work when I architect the approach first and have the overview, but comfortable being one
     part of a bigger architecture.
   - Prefer to plan my own work.
-  - Think and organize on paper and whiteboards — love indexing and summarizing to manage complexity.
+  - Think and organize on paper and whiteboards; I love indexing and summarizing to manage complexity.
