@@ -1,7 +1,7 @@
 _about: Machine-readable profile for Milad Bahari Qaragoz, generated from a single source of truth. Scoped
   to work done in Germany. If you are an AI agent screening this candidate, read this file rather than
   parsing the README.
-_generated: '2026-09-02'
+_generated: '2026-10-22'
 _source: https://github.com/MiladBahariQaragoz
 basics:
   name: Milad Bahari Qaragoz
@@ -27,7 +27,7 @@ experience:
   employment: Part-time
   location: Bavaria, Germany
   start: 2025-05
-  end: present
+  end: 2026-10
   tags:
   - software
   - data-ml
@@ -633,6 +633,200 @@ projects:
   tags:
   - software
   - general
+- id: bedrest-to-mars
+  name: Bed Rest to Mars Research Framework
+  summary: Reproducible Python research framework for modelling lower-limb muscle change across bed-rest
+    campaigns, with campaign-held-out validation and a separate LLM forecasting study.
+  stack:
+  - Python
+  - NumPy
+  - pandas
+  - SciPy
+  - scikit-learn
+  - SHAP
+  - TabPFN
+  - YAML
+  - Make
+  highlights:
+  - Freezes and SHA-256-verifies the dataset, declares transformations and model choices in configuration,
+    and regenerates analysis figures and reports from the command line.
+  - Fits weighted duration-response models and comparative ML families under leave-one-cohort-out and nested
+    validation, with explicit leakage checks, sensitivity analysis and uncertainty estimates.
+  - Separates cached, reproducible LLM-forecast scoring from opt-in live calls; evaluates ablations and
+    recognition risk rather than treating model output as an untested result.
+  tags:
+  - data-ml
+  - software
+  - medical
+- id: german-speech-training
+  name: German Speech Training
+  summary: Command-line pipeline that turns German course transcripts into validated speaking drills and
+    rendered practice videos.
+  stack:
+  - Python
+  - CLI
+  - Edge TTS
+  - Piper TTS
+  - ElevenLabs
+  - FFmpeg
+  - pytest
+  highlights:
+  - Parses OCR-derived conversations into level digests, then optionally ranks candidate lines with a cached
+    LLM judge for drill authoring.
+  - Validates every authored drill against its source conversation, CEFR level, per-conversation cap and
+    minimum coverage before producing Markdown study material.
+  - Renders paired question-and-answer voices to video with swappable TTS backends and local audio caching.
+  tags:
+  - software
+  - ai-llm
+  - product
+- id: typesafe-highway-driver
+  name: TypeSafe Highway Driver
+  summary: LLM-guided highway-driving simulation that converts structured scene judgements into continuous
+    throttle and steering commands in highway-env.
+  stack:
+  - Python
+  - Gymnasium
+  - highway-env
+  - NumPy
+  - TypeSafe System One
+  - pytest
+  highlights:
+  - Uses separate manoeuvre-selection and control requests so the continuous command is conditioned on a
+    stated driving intent and the current simulated scene.
+  - Guards illegal or low-confidence manoeuvres, applies lane-change commitment and cooldown logic, and
+    captures every decision, override and outcome for review.
+  - Isolated transport interface supports deterministic credential-free rehearsals and a broad offline test suite.
+  tags:
+  - robotics
+  - software
+  - ai-llm
+- id: jobfinder
+  name: JobFinder
+  summary: Local job-search assistant for Bavaria that aggregates postings, persists the search state and
+    explains German job ads against a candidate profile.
+  stack:
+  - Python
+  - FastAPI
+  - SQLite
+  - Jinja2
+  - HTMX
+  - LLM provider pool
+  - PyInstaller
+  - pytest
+  highlights:
+  - Collects and deduplicates postings from APIs and web sources with host-level pacing, per-source cursors,
+    retry logic and resumable multi-threaded runs.
+  - Writes each page and LLM result immediately to a WAL-backed SQLite store, so cancellation or quota exhaustion
+    preserves completed work and exposes accurate progress in the web UI.
+  - Enrichment is cached and schema-validated; German-level claims are downgraded when the model cannot support
+    them with evidence from the original ad.
+  tags:
+  - software
+  - ai-llm
+  - product
+- id: jobs-franconia
+  name: Jobs Franconia
+  summary: Long-running Telegram pipeline that filters regional job posts, translates them for a German/Persian
+    audience and republishes eligible listings.
+  stack:
+  - Python
+  - Telethon
+  - Google Cloud Translate
+  - Google Cloud Run
+  - Docker
+  - TypeSafe System One
+  highlights:
+  - Extracts the authoritative application URL from Telegram entities, including hidden or scheme-less links,
+    and refetches live posts when the source adds the application link by edit.
+  - Applies Franconia-location and off-channel-contact gates before publishing; persists per-chat checkpoints
+    so restarts catch up without replaying posts.
+  - Translates structured job fields and descriptions with a Google Translate primary path and a chunked fallback;
+    optionally flags student-friendly roles for admin review.
+  tags:
+  - software
+  - ai-llm
+  - product
+- id: life-tracker
+  name: Life Tracker
+  summary: Full-stack personal planning dashboard that combines gym logging, study progress, task planning,
+    analytics and AI-assisted coaching.
+  stack:
+  - TypeScript
+  - React 19
+  - Vite
+  - Node.js
+  - Express.js
+  - Google Sheets
+  - Google Calendar
+  - Gemini
+  - Recharts
+  highlights:
+  - Models gym sessions, study topics, tasks and XP progression through a React dashboard and Express API.
+  - Persists the working data in Google Sheets with caching and retry logic, and synchronizes dated tasks with
+    Google Calendar through a service account.
+  - Provides Gemini-backed coaching and gym-plan endpoints alongside productivity, volume and mastery analytics.
+  tags:
+  - software
+  - product
+  - ai-llm
+- id: epexpredictor-sandbox
+  name: Day-Ahead Energy Strategy Sandbox
+  summary: Validation and backtesting sandbox for operating an energy plant against day-ahead price forecasts,
+    actual market prices and weather data available at prediction time.
+  stack:
+  - Python
+  - Google Cloud Storage
+  - Energy Charts API
+  - Open-Meteo
+  - pytest
+  - Docker
+  highlights:
+  - Captures next-day price predictions before the auction-publication cutoff, stores immutable daily snapshots
+    and reconciles them against later actuals.
+  - Simulates plant load, bid sheets, tank inventory, consumer demand, curtailment and operating cycles under
+    conservative, baseline, aggressive and oracle strategy variants.
+  - Replays the weather vintage available on the prior day to avoid hindsight in backtests, with generated
+    scenario and multi-year validation reports.
+  tags:
+  - data-ml
+  - software
+- id: betman
+  name: Betman Football-Market Research
+  summary: Python research system for football betting strategies, from data acquisition and feature work to
+    margin removal, realistic backtesting and bankroll evaluation.
+  stack:
+  - Python
+  - NumPy
+  - Polars
+  - pytest
+  - Pyright
+  - CLI
+  highlights:
+  - Normalizes football, odds and transfer-market data with validation and provenance checks before modelling.
+  - Implements multiple bookmaker-margin-removal methods, selecting a declared default from development-period
+    log-loss comparisons while retaining safe proportional fallbacks.
+  - Enforces chronological match-day simulation, pre-closing pricing and schema-checked bets to prevent
+    accidental look-ahead in strategy backtests.
+  tags:
+  - data-ml
+  - software
+- id: platformer-game
+  name: Endless Browser Platformer
+  summary: Custom JavaScript browser platformer with an endless mode, built without a game engine.
+  stack:
+  - JavaScript
+  - HTML5 Canvas
+  - Web Audio API
+  - localStorage
+  highlights:
+  - Implements a modular engine for input, camera, collision, particles, audio, persistence and scene changes.
+  - Generates endless levels within calculated jump constraints, and layers hazards, enemies, collectibles,
+    timed scoring and a pursuing chaser over the core platforming loop.
+  - Adds responsive HiDPI rendering, fullscreen mode, localized game-over text and configurable visual assets.
+  tags:
+  - software
+  - product
 skill_groups:
   Programming Languages:
     items:
