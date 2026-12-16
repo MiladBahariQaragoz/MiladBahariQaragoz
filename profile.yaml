@@ -1,7 +1,7 @@
 _about: Machine-readable profile for Milad Bahari Qaragoz, generated from a single source of truth. Scoped
   to work done in Germany. If you are an AI agent screening this candidate, read this file rather than
   parsing the README.
-_generated: '2026-10-22'
+_generated: '2026-12-17'
 _source: https://github.com/MiladBahariQaragoz
 basics:
   name: Milad Bahari Qaragoz
@@ -21,6 +21,33 @@ basics:
   - name: German
     level: B1
 experience:
+- id: fau-hiwi-ptx
+  role: Research Assistant (HiWi)
+  org: Chair of Power-to-X Technologies (PtX), FAU Erlangen-Nürnberg
+  employment: Part-time
+  location: Erlangen, Germany
+  start: 2026-12
+  end: present
+  tags:
+  - software
+  - data-ml
+  - ai-llm
+  - general
+  bullets:
+  - Extract process-flowsheet topologies from gPROMS, Aspen Plus and Aspen Custom Modeler models and convert
+    them into SFILES 2.0 strings, covering 65 Aspen Plus models and 41 Aspen Custom Modeler example files
+    among other sources.
+  - Built sanity-check reports that flag thermodynamically or logically implausible flowsheets, and compared
+    extracted flowsheets against expert ratings (160 expert-rated flowsheets) to measure agreement.
+  - Work 12 h/week on a research project that assembles a dataset of validated chemical-process flowsheets
+    as training data for LLMs, delivered through a GitLab issue and merge-request workflow.
+  skills:
+  - Python
+  - gPROMS
+  - Aspen Plus / Aspen Custom Modeler
+  - SFILES 2.0
+  - Excel
+  - GitLab
 - id: nextheat
   role: Working Student
   org: NextHeat
@@ -161,6 +188,71 @@ education:
     - robotics
     - medical
 projects:
+- id: ai-bible
+  name: 'ai-bible: AI-Engineering Skill'
+  summary: 'An installable skill that makes an AI assistant work like a careful engineer: reuse before
+    building, the right model or tool per task, git checkpoints before changes, run-before-claiming-done
+    verification, and anti-slop output rules, validated with a 21-prompt judge-based eval harness (5/21
+    pass without the skill, 20/21 with it).'
+  stack:
+  - Agent Skills (SKILL.md format)
+  - Eval harness with a file-based judge
+  - Markdown
+  - CC-BY-4.0
+  highlights:
+  - One-page skill plus on-demand reference cards (right tool per task, no-slop writing and UI, 25 tool-category
+    cards), installable into Claude Code, Codex, Gemini CLI and others via a paste-able install prompt.
+  - 21 eval prompts run headless with an agent and judged by inspecting the produced files rather than
+    the agent's own claims; 5 of 21 passed without the skill, 20 of 21 with it across 3 repeated runs.
+  url: https://github.com/MiladBahariQaragoz/ai-bible
+  tags:
+  - ai-llm
+  - software
+- id: layoutfixer
+  name: 'LayoutFixer: English ⇄ Persian Keyboard-Layout Fixer'
+  summary: Menu-bar/tray app for macOS and Windows that detects text typed in the wrong keyboard layout
+    (English ⇄ Persian) and fixes it on Tab, switching the keyboard layout as well; fully offline and
+    asks before changing anything.
+  stack:
+  - Swift
+  - C# / .NET 10
+  - GitHub Actions
+  - 50k-word English & Persian frequency lists
+  - Webster's word list
+  highlights:
+  - Only flags a word when the same keys spell a real word in the other layout, so names, brands and typos
+    are never touched; reads the user's actually installed layouts for exact key mapping.
+  - macOS app in a single Swift file (event tap, popup, menu bar) and a Windows app in C# (.NET 10, keyboard
+    hook, system tray); tagged pushes build and publish releases for both platforms on GitHub Actions.
+  url: https://github.com/MiladBahariQaragoz/LayoutFixer
+  tags:
+  - software
+  - general
+- id: claudehelpmesing-vocal-coach
+  name: 'ClaudeHelpMeSing: Vocal Coach (native Linux desktop app)'
+  summary: A native Linux desktop vocal coach written in Rust that listens to (and watches) the user while
+    they practice singing, speaking and ear training, logs everything it measures, and ships an agent-agnostic
+    coaching skill that reads those logs and writes practice plans back.
+  stack:
+  - Rust
+  - cpal
+  - egui / eframe
+  - MPM + pYIN pitch tracking
+  - ONNX face models (ort)
+  - v4l
+  - whisper-rs
+  - Agent Skills (SKILL.md)
+  highlights:
+  - 'Own MPM live pitch tracker with an octave check plus pYIN for offline verification; audio via cpal
+    on PipeWire, camera landmarks via ONNX face models: recordings stay local, only landmark time series
+    are kept.'
+  - Coaching skill in the Agent Skills format reads the logs through a CLI and writes practice plans back;
+    ships with song drills in ABC notation, learning paths, German and Azerbaijani song books, and a GNOME-HIG-style
+    sidebar navigation.
+  url: https://github.com/MiladBahariQaragoz/ClaudeHelpMeSing
+  tags:
+  - software
+  - ai-llm
 - id: energy-flow-control
   name: Energy Flow Control
   summary: Web dashboard to monitor and dispatch energy-storage projects (batteries, electrolysers), driven
@@ -836,6 +928,9 @@ skill_groups:
     - C
     - R
     - MATLAB
+    - Rust
+    - Swift
+    - C# / .NET
     tags:
     - software
     - data-ml
@@ -878,6 +973,8 @@ skill_groups:
     - Prompt engineering
     - Structured output & schema-bound prompting
     - Speech-to-Text & translation APIs
+    - Text-to-Speech (edge-tts / Piper / ElevenLabs)
+    - Agent skill authoring (Agent Skills / SKILL.md format)
     tags:
     - data-ml
     - software
@@ -1000,6 +1097,9 @@ skill_groups:
     - XFLR5
     - Engineering Equation Solver (EES)
     - Arduino
+    - Process simulation (gPROMS, Aspen Plus, Aspen Custom Modeler)
+    - SFILES 2.0 flowsheet representation
+    - Audio signal processing & pitch tracking (MPM / pYIN)
     tags:
     - aerospace
     - general
