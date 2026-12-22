@@ -1,7 +1,7 @@
 # Milad Bahari Qaragoz
 
-I build AI systems and security tooling, mostly in Python, and I check what they claim against
-real data. MSc Autonomy Technologies and research assistant at the Chair of Power-to-X
+I build AI tools that read more than one person can, mostly in Python, and I check what comes
+out. MSc Autonomy Technologies and research assistant at the Chair of Power-to-X
 Technologies, FAU Erlangen-Nürnberg.
 
 [qaragoz.vercel.app](https://qaragoz.vercel.app) · [LinkedIn](https://www.linkedin.com/in/milad-bahari-qaragoz/)
@@ -21,7 +21,7 @@ https://raw.githubusercontent.com/MiladBahariQaragoz/MiladBahariQaragoz/main/pro
 - **[AI ethics map](https://miladbahariqaragoz.github.io/ai-ethics-map/)**: 2,691 papers on AI ethics
   and philosophy, in 6 themes and 40 subtopics, on one interactive page.
 - **[ai-bible](https://github.com/MiladBahariQaragoz/ai-bible)**: a skill that makes an AI assistant
-  work like a careful engineer. In my evaluation, 5 of 21 tasks passed without it and 20 of 21 with it.
+  work like a careful engineer: look for existing tools first, and run the code before saying it works.
 
 ### Team projects
 

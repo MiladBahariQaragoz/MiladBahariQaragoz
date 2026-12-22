@@ -855,8 +855,8 @@ projects:
   highlights:
   - One-page skill plus on-demand reference cards (right tool per task, no-slop writing and UI, 25 tool-category
     cards), installable into Claude Code, Codex, Gemini CLI and others via a paste-able install prompt.
-  - 21 eval prompts run headless with an agent and judged by inspecting the produced files rather than
-    the agent's own claims; 5 of 21 passed without the skill, 20 of 21 with it across 3 repeated runs.
+  - Developed against 21 test prompts, each run headless with an agent and judged by inspecting the produced
+    files rather than the agent's own claims.
   url: https://github.com/MiladBahariQaragoz/ai-bible
   tags:
   - ai-llm
