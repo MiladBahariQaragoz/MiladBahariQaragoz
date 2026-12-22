@@ -1,7 +1,7 @@
 _about: Machine-readable profile for Milad Bahari Qaragoz, generated from a single source of truth. Scoped
   to work done in Germany. If you are an AI agent screening this candidate, read this file rather than
   parsing the README.
-_generated: '2026-12-17'
+_generated: '2026-12-22'
 _source: https://github.com/MiladBahariQaragoz
 basics:
   name: Milad Bahari Qaragoz
@@ -34,13 +34,12 @@ experience:
   - ai-llm
   - general
   bullets:
-  - Extract process-flowsheet topologies from gPROMS, Aspen Plus and Aspen Custom Modeler models and convert
-    them into SFILES 2.0 strings, covering 65 Aspen Plus models and 41 Aspen Custom Modeler example files
-    among other sources.
-  - Built sanity-check reports that flag thermodynamically or logically implausible flowsheets, and compared
-    extracted flowsheets against expert ratings (160 expert-rated flowsheets) to measure agreement.
-  - Work 12 h/week on a research project that assembles a dataset of validated chemical-process flowsheets
-    as training data for LLMs, delivered through a GitLab issue and merge-request workflow.
+  - Work on a research project that builds custom generative AI models for the energy sector, preparing
+    the data they are trained on.
+  - Gather process data from several simulation tools (gPROMS, Aspen Plus, Aspen Custom Modeler) and standardize
+    it into one machine-readable format.
+  - Check data quality with automated plausibility reports and comparisons against expert ratings, to
+    keep the training data reliable.
   skills:
   - Python
   - gPROMS
@@ -61,10 +60,10 @@ experience:
   - product
   - general
   bullets:
-  - Develop and maintain web-application features in React.js, building responsive UI components and integrating
-    REST APIs.
-  - Build data and machine-learning workflows in Python and KNIME to support analytics and product decisions.
-  - Contribute to systems design and UI/UX decisions in a small cross-functional team, working with GCP/Cloud
+  - Developed and maintained web-application features in React.js, building responsive UI components and
+    integrating REST APIs.
+  - Built data and machine-learning workflows in Python and KNIME to support analytics and product decisions.
+  - Contributed to systems design and UI/UX decisions in a small cross-functional team, working with GCP/Cloud
     Firestore and PostgreSQL.
   skills:
   - React.js
@@ -188,71 +187,6 @@ education:
     - robotics
     - medical
 projects:
-- id: ai-bible
-  name: 'ai-bible: AI-Engineering Skill'
-  summary: 'An installable skill that makes an AI assistant work like a careful engineer: reuse before
-    building, the right model or tool per task, git checkpoints before changes, run-before-claiming-done
-    verification, and anti-slop output rules, validated with a 21-prompt judge-based eval harness (5/21
-    pass without the skill, 20/21 with it).'
-  stack:
-  - Agent Skills (SKILL.md format)
-  - Eval harness with a file-based judge
-  - Markdown
-  - CC-BY-4.0
-  highlights:
-  - One-page skill plus on-demand reference cards (right tool per task, no-slop writing and UI, 25 tool-category
-    cards), installable into Claude Code, Codex, Gemini CLI and others via a paste-able install prompt.
-  - 21 eval prompts run headless with an agent and judged by inspecting the produced files rather than
-    the agent's own claims; 5 of 21 passed without the skill, 20 of 21 with it across 3 repeated runs.
-  url: https://github.com/MiladBahariQaragoz/ai-bible
-  tags:
-  - ai-llm
-  - software
-- id: layoutfixer
-  name: 'LayoutFixer: English ⇄ Persian Keyboard-Layout Fixer'
-  summary: Menu-bar/tray app for macOS and Windows that detects text typed in the wrong keyboard layout
-    (English ⇄ Persian) and fixes it on Tab, switching the keyboard layout as well; fully offline and
-    asks before changing anything.
-  stack:
-  - Swift
-  - C# / .NET 10
-  - GitHub Actions
-  - 50k-word English & Persian frequency lists
-  - Webster's word list
-  highlights:
-  - Only flags a word when the same keys spell a real word in the other layout, so names, brands and typos
-    are never touched; reads the user's actually installed layouts for exact key mapping.
-  - macOS app in a single Swift file (event tap, popup, menu bar) and a Windows app in C# (.NET 10, keyboard
-    hook, system tray); tagged pushes build and publish releases for both platforms on GitHub Actions.
-  url: https://github.com/MiladBahariQaragoz/LayoutFixer
-  tags:
-  - software
-  - general
-- id: claudehelpmesing-vocal-coach
-  name: 'ClaudeHelpMeSing: Vocal Coach (native Linux desktop app)'
-  summary: A native Linux desktop vocal coach written in Rust that listens to (and watches) the user while
-    they practice singing, speaking and ear training, logs everything it measures, and ships an agent-agnostic
-    coaching skill that reads those logs and writes practice plans back.
-  stack:
-  - Rust
-  - cpal
-  - egui / eframe
-  - MPM + pYIN pitch tracking
-  - ONNX face models (ort)
-  - v4l
-  - whisper-rs
-  - Agent Skills (SKILL.md)
-  highlights:
-  - 'Own MPM live pitch tracker with an octave check plus pYIN for offline verification; audio via cpal
-    on PipeWire, camera landmarks via ONNX face models: recordings stay local, only landmark time series
-    are kept.'
-  - Coaching skill in the Agent Skills format reads the logs through a CLI and writes practice plans back;
-    ships with song drills in ABC notation, learning paths, German and Azerbaijani song books, and a GNOME-HIG-style
-    sidebar navigation.
-  url: https://github.com/MiladBahariQaragoz/ClaudeHelpMeSing
-  tags:
-  - software
-  - ai-llm
 - id: energy-flow-control
   name: Energy Flow Control
   summary: Web dashboard to monitor and dispatch energy-storage projects (batteries, electrolysers), driven
@@ -621,26 +555,31 @@ projects:
   - data-ml
 - id: jobmonitor
   name: 'JobMonitor: LLM Job-Market Pipeline'
-  summary: Two-pipeline system that pulls German job and master-thesis postings from public APIs, enriches
-    each with an LLM into structured fields plus a CV-fit score against a structured skill profile, and
-    emits a ranked Excel sheet and Markdown digests.
+  summary: 'Collect, digest, decide: a daily pipeline for my own job search that collects postings from
+    three job APIs, 60 company job boards, LinkedIn and job-alert emails, enriches each with its full
+    text and an employer profile, scores it with typed LLM judgments, and decides in code which ones to
+    apply to, then builds a tailored CV per posting and turns company replies into tracker updates.'
   stack:
   - Python
   - Bundesagentur für Arbeit API
   - Arbeitnow API
-  - Adzuna API
-  - LLM provider pool
-  - openpyxl
-  - YAML
-  - JSONL
+  - ATS job-board APIs (Workday, Personio, Greenhouse, Ashby)
+  - Typed LLM judgments (TypeSafe Jev)
+  - Gmail alert & reply parsing
+  - LaTeX
+  - systemd
   - pytest
   highlights:
-  - 2,500+ postings scored end to end; the thesis pipeline reuses the same sources and enrichment through
-    parameterised prompts while keeping entirely separate stores.
-  - 'Resumable by construction: raw postings persist before enrichment and every LLM answer is written
-    as it arrives, so an interrupted run resumes instead of re-spending quota.'
-  - Deduplicates on arrival so only new postings reach the LLM, and merges the owner's manual status/notes
-    edits back into the sheet rather than overwriting them.
+  - '12,600+ postings collected from eleven applicant-tracking-system readers and five other source types,
+    deduplicated on arrival; a cheap title screen first, so only promising postings get a full read: 2,300+
+    full judgments so far.'
+  - 'Decisions live in a code policy (fit thresholds, distance by postcode, role rules), not in the model:
+    every judgment is stored once, so a policy change re-decides the whole history without a new model
+    call.'
+  - 'Closes the loop: company replies become triage proposals for the application tracker, and an automatic
+    A/B test of a CV variant (Beta posteriors) adopts the winner once both arms have enough outcomes.'
+  - Runs unattended on a systemd timer with desktop notifications; a Firefox add-on fills application
+    forms from a reviewed answer bank and never submits.
   tags:
   - ai-llm
   - data-ml
@@ -725,6 +664,294 @@ projects:
   tags:
   - software
   - general
+- id: llmops-observability
+  name: Instrumented LLM Service with Self-Hosted Observability
+  summary: Support-ticket triage service on a local LLM, first logged by hand to JSONL and then traced
+    end to end in a self-hosted Langfuse stack with per-feature cost and latency dashboards.
+  stack:
+  - Python
+  - FastAPI
+  - Ollama
+  - Qwen2.5 3B
+  - Pydantic
+  - Server-Sent Events (SSE)
+  - tiktoken
+  - Langfuse
+  - Docker
+  - docker-compose
+  - pytest
+  highlights:
+  - Hand-rolled call log with tokens, list-price cost, latency, finish reason and time-to-first-token
+    on a streaming endpoint; Pydantic-validated output with one repair retry, a framework-free tool-calling
+    loop, and exponential back-off with jitter.
+  - Self-hosted Langfuse traces every call with feature, user and prompt-version metadata; a cost dashboard
+    answers which feature costs most per request, and a bad output is traced to its root cause in under
+    five minutes.
+  - Failure drills recorded with their trace signatures, such as sampling temperature against schema violations
+    and a repair retry visible as two generations under one trace.
+  tags:
+  - ai-llm
+  - software
+  - devops
+- id: rag-ops-evals
+  name: Traced Hybrid RAG Pipeline with an Evaluation Harness
+  summary: Document Q&A over a real corpus with hybrid retrieval, reranking and citations, every stage
+    traced, and an evaluation harness with a golden set, an LLM judge and a CI gate that blocks regressions.
+  stack:
+  - Python
+  - Qdrant
+  - BM25 (rank_bm25)
+  - nomic-embed-text
+  - Reciprocal Rank Fusion
+  - Cross-encoder reranking (FlashRank)
+  - Ollama
+  - Langfuse
+  - RAGAS
+  - LLM-as-judge
+  - Promptfoo
+  - GitHub Actions
+  - Docker
+  - pytest
+  highlights:
+  - Hybrid BM25 plus dense retrieval fused with RRF, then cross-encoder reranking of the top 20 to 5;
+    hybrid search raised strict recall@3 from 0.75 to 0.92 over dense-only retrieval.
+  - Per-stage Langfuse spans (embed, search, fuse, rerank, assemble, generate) with retrieval metrics
+    per query, so any bad answer's trace shows which stage failed; chunker, stale-index and filter failure
+    drills documented.
+  - Golden set of 50 questions, 15 of them unanswerable by design, scored with RAGAS and an LLM judge
+    calibrated to at least 85 % agreement with hand labels; a Promptfoo gate in GitHub Actions fails a
+    pull request that drops below the baseline.
+  tags:
+  - ai-llm
+  - data-ml
+  - software
+- id: llm-gateway-guardrails
+  name: LLM Gateway with Routing, Semantic Cache, Budgets and Guardrails
+  summary: LiteLLM gateway in front of the RAG service that routes across a local and a free-tier provider,
+    caches semantically, enforces per-feature budgets and applies guardrails before any provider or trace
+    sees the data.
+  stack:
+  - LiteLLM
+  - Ollama
+  - Groq / Gemini free tier
+  - Python
+  - Semantic caching
+  - PII redaction (regex + NER)
+  - Prompt-injection detection
+  - Pydantic
+  - Langfuse
+  - Docker
+  highlights:
+  - Cheap model for classification and extraction, stronger model for generation, and a fallback chain
+    across providers with a measured failover drill; no provider SDK outside the gateway configuration.
+  - Semantic cache measured for hit rate, savings per 1,000 requests and false matches on a probe set
+    of near-duplicates; per-feature budgets alert at a soft limit and return a clean 429 at the hard limit.
+  - PII redacted before provider calls and before trace storage, injection canaries detected in retrieved
+    chunks, and output schemas validated.
+  tags:
+  - ai-llm
+  - software
+  - devops
+  - security
+- id: vllm-self-hosted-serving
+  name: Self-Hosted LLM Serving with vLLM, Prometheus and Grafana
+  summary: Open-weight model served with vLLM on CPU in Docker, monitored in Prometheus and Grafana, load-tested
+    to its breaking point and registered in the LiteLLM gateway like any cloud provider, at zero cloud
+    cost.
+  stack:
+  - vLLM
+  - Qwen2.5 0.5B
+  - Docker
+  - docker-compose
+  - Prometheus
+  - Grafana
+  - LiteLLM
+  - Python
+  - httpx
+  - Load testing
+  - Capacity planning
+  highlights:
+  - Measured 17.5 tokens/s single-stream (TTFT p95 0.72 s); a concurrency ramp put the 3-second TTFT p95
+    limit at 6 concurrent requests, and showed CPU throughput falling as concurrency rises.
+  - Official vLLM Grafana dashboards plus a custom saturation dashboard and a queue-growth alert; the
+    gateway routes traffic to the self-hosted model through one configuration line.
+  - Capacity model comparing cost per million tokens on the local machine (power and amortisation), a
+    spot L4 GPU and an equivalent API.
+  tags:
+  - ai-llm
+  - devops
+  - software
+- id: agentic-llmops-production
+  name: Observed LangGraph Agent with Prompt CI/CD and Production Readiness
+  summary: Research agent over the RAG corpus with guarded iterations and per-run cost caps, released
+    through an eval-gated prompt pipeline with canary rollout, then combined with the gateway, RAG and
+    serving layers into one system with SLOs, runbooks and incident drills.
+  stack:
+  - LangGraph
+  - Python
+  - LiteLLM
+  - Langfuse
+  - Prompt registry
+  - GitHub Actions
+  - Canary releases
+  - Prometheus
+  - Grafana
+  - SLOs & alerting
+  - Runbooks & postmortems
+  - pytest
+  highlights:
+  - Agent plans, calls retrieval as a tool and answers with citations; maximum-iteration guard and per-run
+    cost cap in code, every node and tool call traced with cost and tokens per trajectory, and heuristic
+    evals that catch a seeded loop bug.
+  - Prompts live in the Langfuse registry and ship through an eval gate on each pull request, a staging
+    label and a 5 % canary; a rollback drill swaps the label back in under five minutes.
+  - 'Production capstone: SLOs per endpoint with latency, error-rate, cost-anomaly and quality alerts,
+    three runbooks (provider outage, quality regression, budget burn), and two incident drills with written
+    postmortems.'
+  tags:
+  - ai-llm
+  - devops
+  - software
+- id: hhb26-patient-room-studio
+  name: 'Patient Room Studio: Vision Pro History-Taking Trainer (HHB26 hackathon, team of 3)'
+  summary: Apple Vision Pro prototype built at the HHB26 hackathon in which medical students take a patient
+    history from a realistic virtual patient and get structured feedback; teachers create cases, set mock
+    exams and follow consultations live.
+  stack:
+  - visionOS
+  - RealityKit
+  - Swift
+  - Python
+  - MetaHuman
+  - Unreal Engine 5
+  - Blender
+  - ARKit blendshapes
+  - USDZ
+  - ElevenLabs
+  - TypeSafe Jev
+  highlights:
+  - 'Built the MetaHuman patient pipeline: authored the patients in Unreal Engine, baked ARKit expression,
+    emotion and viseme shapes, and assembled them in Blender into USDZ avatars that show emotion and lip-sync
+    in RealityKit.'
+  - Built the German GP consultation room the patient sits in, as a baked Blender scene whose anchors
+    match the app's room layout.
+  - Patient replies chosen by Jev from a prepared answer bank, with stalling lines and a live-versus-recorded
+    voice A/B test.
+  tags:
+  - ai-llm
+  - software
+  - product
+- id: ai-bible
+  name: 'ai-bible: AI-Engineering Skill'
+  summary: 'An installable skill that makes an AI assistant work like a careful engineer: reuse before
+    building, the right model or tool per task, git checkpoints before changes, run-before-claiming-done
+    verification, and anti-slop output rules, validated with a 21-prompt judge-based eval harness (5/21
+    pass without the skill, 20/21 with it).'
+  stack:
+  - Agent Skills (SKILL.md format)
+  - Eval harness with a file-based judge
+  - Markdown
+  - CC-BY-4.0
+  highlights:
+  - One-page skill plus on-demand reference cards (right tool per task, no-slop writing and UI, 25 tool-category
+    cards), installable into Claude Code, Codex, Gemini CLI and others via a paste-able install prompt.
+  - 21 eval prompts run headless with an agent and judged by inspecting the produced files rather than
+    the agent's own claims; 5 of 21 passed without the skill, 20 of 21 with it across 3 repeated runs.
+  url: https://github.com/MiladBahariQaragoz/ai-bible
+  tags:
+  - ai-llm
+  - software
+- id: claudehelpmesing-vocal-coach
+  name: 'ClaudeHelpMeSing: Vocal Coach (native Linux desktop app)'
+  summary: A native Linux desktop vocal coach written in Rust that listens to (and watches) the user while
+    they practice singing, speaking and ear training, logs everything it measures, and ships an agent-agnostic
+    coaching skill that reads those logs and writes practice plans back.
+  stack:
+  - Rust
+  - cpal
+  - egui / eframe
+  - MPM + pYIN pitch tracking
+  - ONNX face models (ort)
+  - v4l
+  - whisper-rs
+  - Agent Skills (SKILL.md)
+  highlights:
+  - 'Own MPM live pitch tracker with an octave check plus pYIN for offline verification; audio via cpal
+    on PipeWire, camera landmarks via ONNX face models: recordings stay local, only landmark time series
+    are kept.'
+  - Coaching skill in the Agent Skills format reads the logs through a CLI and writes practice plans back;
+    ships with song drills in ABC notation, learning paths, German and Azerbaijani song books, and a GNOME-HIG-style
+    sidebar navigation.
+  url: https://github.com/MiladBahariQaragoz/ClaudeHelpMeSing
+  tags:
+  - software
+  - ai-llm
+- id: german-speech-training
+  name: German Speech Training
+  summary: 'Python CLI that turns OCR''d transcripts of a German conversation course into speaking-practice
+    videos: at least 40 drills per level, each asking a German question with English translation and hint
+    words, then playing the correct answer.'
+  stack:
+  - Python
+  - uv
+  - ffmpeg
+  - edge-tts
+  - Piper
+  - ElevenLabs
+  - Typed LLM shortlisting (TypeSafe Jev)
+  - JSON
+  highlights:
+  - 'Pluggable TTS backends: edge-tts neural voices by default (free, no key, with retries and per-sentence
+    caching), fully offline Piper, or ElevenLabs; renders one MP4 per level with ffmpeg.'
+  - An LLM ranks which transcript lines are most worth practising per level, and a check command validates
+    the drill data before rendering.
+  url: https://github.com/MiladBahariQaragoz/GermanSpeechTraining
+  tags:
+  - ai-llm
+  - software
+  - data-ml
+- id: ai-ethics-map
+  name: AI Ethics & Philosophy Literature Map
+  summary: Interactive public map of 2,691 papers on AI ethics and philosophy, in 6 themes and 40 subtopics,
+    drawn from about 7,700 machine-screened works.
+  stack:
+  - Python
+  - OpenAlex
+  - Crossref
+  - TypeSafe Jev
+  - vis-network
+  - GitHub Pages
+  highlights:
+  - Papers collected from OpenAlex and Crossref and screened with a decision model that returns calibrated
+    probabilities; the page says openly that no second human reviewer has checked them yet.
+  - Search, per-theme collapse and a side panel per paper in one page that needs no server; the starting
+    point for a planned validated scoping review.
+  url: https://github.com/MiladBahariQaragoz/ai-ethics-map
+  tags:
+  - ai-llm
+  - data-ml
+- id: litmine
+  name: 'litmine: Reusable Literature-Mining Pipeline'
+  summary: 'One literature-mining workflow for any subject: search the databases, remove duplicates, filter,
+    screen with a decision model, calibrate and log, with one config file per project.'
+  stack:
+  - Python
+  - OpenAlex
+  - Crossref
+  - OSTI
+  - arXiv
+  - Scopus
+  - Open Library
+  - TypeSafe Jev
+  - TOML
+  - pytest
+  highlights:
+  - Queries six scholarly databases per project; a new subject needs a new config file, not new code.
+  - Used for the AI ethics literature map and for a discovery search in a university research project.
+  tags:
+  - ai-llm
+  - data-ml
+  - software
 - id: bedrest-to-mars
   name: Bed Rest to Mars Research Framework
   summary: Reproducible Python research framework for modelling lower-limb muscle change across bed-rest
@@ -742,36 +969,14 @@ projects:
   highlights:
   - Freezes and SHA-256-verifies the dataset, declares transformations and model choices in configuration,
     and regenerates analysis figures and reports from the command line.
-  - Fits weighted duration-response models and comparative ML families under leave-one-cohort-out and nested
-    validation, with explicit leakage checks, sensitivity analysis and uncertainty estimates.
+  - Fits weighted duration-response models and comparative ML families under leave-one-cohort-out and
+    nested validation, with explicit leakage checks, sensitivity analysis and uncertainty estimates.
   - Separates cached, reproducible LLM-forecast scoring from opt-in live calls; evaluates ablations and
     recognition risk rather than treating model output as an untested result.
   tags:
   - data-ml
   - software
   - medical
-- id: german-speech-training
-  name: German Speech Training
-  summary: Command-line pipeline that turns German course transcripts into validated speaking drills and
-    rendered practice videos.
-  stack:
-  - Python
-  - CLI
-  - Edge TTS
-  - Piper TTS
-  - ElevenLabs
-  - FFmpeg
-  - pytest
-  highlights:
-  - Parses OCR-derived conversations into level digests, then optionally ranks candidate lines with a cached
-    LLM judge for drill authoring.
-  - Validates every authored drill against its source conversation, CEFR level, per-conversation cap and
-    minimum coverage before producing Markdown study material.
-  - Renders paired question-and-answer voices to video with swappable TTS backends and local audio caching.
-  tags:
-  - software
-  - ai-llm
-  - product
 - id: typesafe-highway-driver
   name: TypeSafe Highway Driver
   summary: LLM-guided highway-driving simulation that converts structured scene judgements into continuous
@@ -784,19 +989,20 @@ projects:
   - TypeSafe System One
   - pytest
   highlights:
-  - Uses separate manoeuvre-selection and control requests so the continuous command is conditioned on a
-    stated driving intent and the current simulated scene.
+  - Uses separate manoeuvre-selection and control requests so the continuous command is conditioned on
+    a stated driving intent and the current simulated scene.
   - Guards illegal or low-confidence manoeuvres, applies lane-change commitment and cooldown logic, and
     captures every decision, override and outcome for review.
-  - Isolated transport interface supports deterministic credential-free rehearsals and a broad offline test suite.
+  - Isolated transport interface supports deterministic credential-free rehearsals and a broad offline
+    test suite.
   tags:
   - robotics
   - software
   - ai-llm
 - id: jobfinder
   name: JobFinder
-  summary: Local job-search assistant for Bavaria that aggregates postings, persists the search state and
-    explains German job ads against a candidate profile.
+  summary: Local job-search assistant for Bavaria that aggregates postings, persists the search state
+    and explains German job ads against a candidate profile.
   stack:
   - Python
   - FastAPI
@@ -809,10 +1015,10 @@ projects:
   highlights:
   - Collects and deduplicates postings from APIs and web sources with host-level pacing, per-source cursors,
     retry logic and resumable multi-threaded runs.
-  - Writes each page and LLM result immediately to a WAL-backed SQLite store, so cancellation or quota exhaustion
-    preserves completed work and exposes accurate progress in the web UI.
-  - Enrichment is cached and schema-validated; German-level claims are downgraded when the model cannot support
-    them with evidence from the original ad.
+  - Writes each page and LLM result immediately to a WAL-backed SQLite store, so cancellation or quota
+    exhaustion preserves completed work and exposes accurate progress in the web UI.
+  - Enrichment is cached and schema-validated; German-level claims are downgraded when the model cannot
+    support them with evidence from the original ad.
   tags:
   - software
   - ai-llm
@@ -829,12 +1035,12 @@ projects:
   - Docker
   - TypeSafe System One
   highlights:
-  - Extracts the authoritative application URL from Telegram entities, including hidden or scheme-less links,
-    and refetches live posts when the source adds the application link by edit.
+  - Extracts the authoritative application URL from Telegram entities, including hidden or scheme-less
+    links, and refetches live posts when the source adds the application link by edit.
   - Applies Franconia-location and off-channel-contact gates before publishing; persists per-chat checkpoints
     so restarts catch up without replaying posts.
-  - Translates structured job fields and descriptions with a Google Translate primary path and a chunked fallback;
-    optionally flags student-friendly roles for admin review.
+  - Translates structured job fields and descriptions with a Google Translate primary path and a chunked
+    fallback; optionally flags student-friendly roles for admin review.
   tags:
   - software
   - ai-llm
@@ -854,10 +1060,12 @@ projects:
   - Gemini
   - Recharts
   highlights:
-  - Models gym sessions, study topics, tasks and XP progression through a React dashboard and Express API.
-  - Persists the working data in Google Sheets with caching and retry logic, and synchronizes dated tasks with
-    Google Calendar through a service account.
-  - Provides Gemini-backed coaching and gym-plan endpoints alongside productivity, volume and mastery analytics.
+  - Models gym sessions, study topics, tasks and XP progression through a React dashboard and Express
+    API.
+  - Persists the working data in Google Sheets with caching and retry logic, and synchronizes dated tasks
+    with Google Calendar through a service account.
+  - Provides Gemini-backed coaching and gym-plan endpoints alongside productivity, volume and mastery
+    analytics.
   tags:
   - software
   - product
@@ -874,10 +1082,10 @@ projects:
   - pytest
   - Docker
   highlights:
-  - Captures next-day price predictions before the auction-publication cutoff, stores immutable daily snapshots
-    and reconciles them against later actuals.
-  - Simulates plant load, bid sheets, tank inventory, consumer demand, curtailment and operating cycles under
-    conservative, baseline, aggressive and oracle strategy variants.
+  - Captures next-day price predictions before the auction-publication cutoff, stores immutable daily
+    snapshots and reconciles them against later actuals.
+  - Simulates plant load, bid sheets, tank inventory, consumer demand, curtailment and operating cycles
+    under conservative, baseline, aggressive and oracle strategy variants.
   - Replays the weather vintage available on the prior day to avoid hindsight in backtests, with generated
     scenario and multi-year validation reports.
   tags:
@@ -885,8 +1093,8 @@ projects:
   - software
 - id: betman
   name: Betman Football-Market Research
-  summary: Python research system for football betting strategies, from data acquisition and feature work to
-    margin removal, realistic backtesting and bankroll evaluation.
+  summary: Python research system for football betting strategies, from data acquisition and feature work
+    to margin removal, realistic backtesting and bankroll evaluation.
   stack:
   - Python
   - NumPy
@@ -912,10 +1120,12 @@ projects:
   - Web Audio API
   - localStorage
   highlights:
-  - Implements a modular engine for input, camera, collision, particles, audio, persistence and scene changes.
+  - Implements a modular engine for input, camera, collision, particles, audio, persistence and scene
+    changes.
   - Generates endless levels within calculated jump constraints, and layers hazards, enemies, collectibles,
     timed scoring and a pursuing chaser over the core platforming loop.
-  - Adds responsive HiDPI rendering, fullscreen mode, localized game-over text and configurable visual assets.
+  - Adds responsive HiDPI rendering, fullscreen mode, localized game-over text and configurable visual
+    assets.
   tags:
   - software
   - product
@@ -926,11 +1136,11 @@ skill_groups:
     - TypeScript
     - JavaScript
     - C
-    - R
-    - MATLAB
     - Rust
     - Swift
     - C# / .NET
+    - R
+    - MATLAB
     tags:
     - software
     - data-ml
@@ -992,6 +1202,16 @@ skill_groups:
     - Agent tool allowlisting (MCP)
     - Human-in-the-loop review gates
     - Prompt versioning & evaluation
+    - LLM observability & tracing (Langfuse)
+    - RAG evaluation (RAGAS, LLM-as-judge)
+    - CI eval gates (Promptfoo)
+    - LLM gateways (LiteLLM)
+    - Semantic caching
+    - PII redaction & prompt-injection detection
+    - Self-hosted model serving (vLLM)
+    - Canary prompt releases & rollback
+    - Agent orchestration (LangGraph)
+    - LLM SLOs, runbooks & incident postmortems
     tags:
     - ai-llm
     - software
@@ -1033,6 +1253,11 @@ skill_groups:
     - Cloud Firestore
     - PostgreSQL
     - Docker
+    - docker-compose
+    - Prometheus
+    - Grafana
+    - GitHub Actions
+    - Qdrant
     - Git
     - systemd
     tags:
